@@ -1,0 +1,62 @@
+{% extends "base/master.html" %}
+
+{% block title %}
+    syntax page
+{% endblock %}
+
+
+{% block content %}
+
+    
+
+    <h1>{{ mymembers.firstname }} {{ mymembers.lastname }}</h1>
+    {% with school="AKSU" %}
+        <p>my school is {{ school }}</p>
+    {% endwith %}
+    
+    {% if greeting <= 1 or 'apple' in fruits %}
+        <h4>Hello world</h4>
+    
+    {% elif greeting == 2 %}
+        <h1>Welcome</h1>
+
+    {% else %}
+        <h1>Bye</h1>
+
+    {% endif %}
+
+    {% for x in fruits %}
+        <li>{{ x }}</li>
+    {% endfor %}
+
+    {% for x in cars %}
+        <h1>{{ x.brand }}</h1>
+        <p>{{ x.model }}</p>
+        <p>{{ x.year }}</p>
+    {% endfor %}
+
+    {% for x in mymembers reversed %}
+        <h1>{{ x.id }}</h1>
+        <p>{{ x.firstname }}</p>
+        <p>{{ x.lastname }}</p>
+        <p>{{ x.phone }}</p>
+    {% endfor %}
+
+    {% for x in myemptylist %}
+        <h1>{{ x }}</h1>
+        {% empty %}
+            <h1>List is empty</h1>
+    {% endfor %}
+
+    <p>In views.py you can see the emptyt list.</p>
+
+    <ul>
+        {% for x in fruits %}
+            <li>{{ forloop.counter }}</li>
+        {% endfor %}
+    </ul>
+
+
+{% endblock %}
+
+

@@ -1,0 +1,15 @@
+{% extends "base/master.html" %}
+
+{% block title %}
+  My Tennis Club
+{% endblock %}
+
+
+{% block content %}
+  <h1>My Tennis Club</h1>
+
+  <h3>Members</h3>
+  
+  <a href="{% url 'members:login' %}">Login</a> or
+  <a href="{% url 'members:register' %}">Register</a>
+{% endblock %}
